@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <title>ZoteroTabs</title>
+</head>
+<body>
+  <header>
+    <h1>ZoteroTabs</h1>
+    <a id="open-options" href="#" title="Settings">Settings</a>
+  </header>
+
+  <div id="checks" class="checks"></div>
+
+  <button id="run" class="primary" disabled>Save tabs in this window</button>
+  <button id="cancel" class="secondary hidden">Stop</button>
+
+  <p id="hint" class="hint"></p>
+
+  <ul id="list" class="list"></ul>
+
+  <div id="recovery" class="recovery hidden">
+    <button id="copy-report" class="secondary">Copy full report</button>
+    <button id="reopen" class="secondary">Reopen closed tabs</button>
+  </div>
+
+  <footer>
+    <span id="summary"></span>
+    <a id="diagnose" href="#">Diagnose this tab</a>
+  </footer>
+
+  <pre id="diag" class="diag hidden"></pre>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

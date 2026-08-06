@@ -1,0 +1,5 @@
+# Release artifacts
+zoterotabs-*.zip
+
+# macOS
+.DS_Store

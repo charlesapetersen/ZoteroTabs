@@ -1,0 +1,137 @@
+:root {
+  --red: #cc2936;
+  --green: #2e7d32;
+  --amber: #b26a00;
+  --grey: #6b7280;
+  --line: #e5e7eb;
+  --bg: #ffffff;
+  --fg: #111827;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --line: #374151;
+    --bg: #1f2124;
+    --fg: #e5e7eb;
+    --grey: #9ca3af;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 380px;
+  margin: 0;
+  padding: 12px 14px 14px;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+h1 { font-size: 15px; margin: 0; letter-spacing: .2px; }
+
+a { color: var(--red); text-decoration: none; font-size: 12px; }
+a:hover { text-decoration: underline; }
+
+.checks { font-size: 12px; color: var(--grey); margin-bottom: 10px; }
+.checks .bad { color: var(--red); font-weight: 600; }
+.checks .good { color: var(--green); }
+.checks div { margin: 1px 0; }
+
+button {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+button:disabled { opacity: .5; cursor: default; }
+
+.primary { background: var(--red); color: #fff; }
+.primary:hover:not(:disabled) { filter: brightness(1.08); }
+
+.secondary {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--line);
+  margin-top: 6px;
+}
+
+.grant {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.grant p { margin: 0 0 8px; font-size: 12px; color: var(--grey); }
+
+.hint { font-size: 11.5px; color: var(--grey); margin: 8px 2px 0; }
+
+.list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list .icon { font-size: 12px; line-height: 1.5; }
+.list .title {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list .detail { font-size: 11px; color: var(--grey); }
+
+.s-saved .icon { color: var(--green); }
+.s-failed .icon { color: var(--red); }
+.s-skipped .icon, .s-unverified .icon { color: var(--amber); }
+.s-duplicate .icon { color: var(--green); }
+.s-working .icon { color: var(--red); }
+.s-pending .icon { color: var(--grey); }
+.list li.closed .title { opacity: .55; text-decoration: line-through; }
+
+.recovery { display: flex; gap: 8px; margin-top: 8px; }
+.recovery button { margin-top: 0; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--grey);
+}
+
+.diag {
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: pre-wrap;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.hidden { display: none; }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ZoteroTabs settings</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: 620px; padding: 24px; }
+    fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 16px; padding: 12px 14px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label { display: block; margin: 9px 0; font-size: 13px; }
+    label .sub { display: block; color: var(--grey); font-size: 11.5px; margin-left: 24px; }
+    input[type="number"] { width: 90px; }
+    input[type="number"], select, textarea {
+      font: inherit; padding: 4px 6px; border: 1px solid var(--line);
+      border-radius: 5px; background: var(--bg); color: var(--fg);
+    }
+    textarea { width: 100%; height: 70px; }
+    .row { display: flex; align-items: center; gap: 8px; margin: 9px 0; font-size: 13px; }
+    .row label { margin: 0; }
+    button { width: auto; padding: 8px 18px; }
+    #status { margin-left: 12px; color: var(--green); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>ZoteroTabs settings</h1>
+
+  <fieldset>
+    <legend>Before saving</legend>
+    <label>
+      <input type="checkbox" id="reloadFirst">
+      Reload each tab before saving
+      <span class="sub">Strongly recommended. The Connector only knows which translator applies to a
+        page if it ran detection while that page loaded, so a tab restored from a previous session
+        would otherwise be saved as a plain web page instead of a journal article.</span>
+    </label>
+    <label>
+      <input type="checkbox" id="activateTabs">
+      Bring each tab to the front while saving
+      <span class="sub">Matches what the Connector sees when you click its button by hand. Turning
+        this off is faster and less disruptive, but background tabs are throttled by Chrome and some
+        sites only finish rendering when visible.</span>
+    </label>
+    <label>
+      <input type="checkbox" id="skipDuplicateUrls">
+      Skip duplicate URLs within the window
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>What to save</legend>
+    <div class="row">
+      <label for="multipleItemPages">Search-result / multi-item pages</label>
+      <select id="multipleItemPages">
+        <option value="skip">Skip them</option>
+        <option value="save">Save them (opens Zotero’s “Select Items” dialog)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="noTranslator">Pages with no translator</label>
+      <select id="noTranslator">
+        <option value="save">Save as a Web Page item</option>
+        <option value="skip">Skip them</option>
+      </select>
+    </div>
+    <label>
+      Never save these hosts (one per line)
+      <textarea id="blocklist" placeholder="mail.google.com&#10;internal.example.edu"></textarea>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>After saving</legend>
+    <label>
+      <input type="checkbox" id="closeSavedTabs">
+      Close each tab once its save is confirmed
+      <span class="sub">What is still open when the run finishes is then exactly the set of tabs
+        that need your attention. A tab is only ever closed when Zotero has handed back a real item
+        key for it — never on a merely triggered save — so this requires verification, which is
+        forced on below while this is enabled. Tabs skipped as duplicates of a saved tab are closed
+        too. If every tab is saved, a blank New Tab is left behind so the window does not close.</span>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Timing</legend>
+    <div class="row">
+      <label for="loadTimeoutMs">Page load timeout (ms)</label>
+      <input type="number" id="loadTimeoutMs" min="5000" step="1000">
+    </div>
+    <div class="row">
+      <label for="detectTimeoutMs">Translator detection timeout (ms)</label>
+      <input type="number" id="detectTimeoutMs" min="2000" step="500">
+    </div>
+    <div class="row">
+      <label for="settleMs">Fallback settle delay (ms)</label>
+      <input type="number" id="settleMs" min="0" step="500">
+    </div>
+    <div class="row">
+      <label for="verifyTimeoutMs">Wait for item to appear in Zotero (ms)</label>
+      <input type="number" id="verifyTimeoutMs" min="5000" step="1000">
+    </div>
+    <div class="row">
+      <label for="betweenTabsMs">Pause between tabs (ms)</label>
+      <input type="number" id="betweenTabsMs" min="0" step="250">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Advanced</legend>
+    <label>
+      <input type="checkbox" id="preferDirectCall">
+      Call the Connector’s save function directly
+      <span class="sub">Uses the Connector’s own content-script API over CDP. Falls back to a
+        synthesised trusted click if that world is unreachable. Leave on unless debugging.</span>
+    </label>
+    <label>
+      <input type="checkbox" id="verifySaves">
+      Verify each save against Zotero’s local API
+      <span class="sub">Reports the item type and title that actually landed in your library.</span>
+    </label>
+  </fieldset>
+
+  <button id="save" class="primary">Save settings</button>
+  <button id="reset" class="secondary" style="margin-left:8px">Restore defaults</button>
+  <span id="status"></span>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
